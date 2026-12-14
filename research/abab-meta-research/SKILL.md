@@ -1,6 +1,6 @@
 ---
 name: abab-meta-research
-description: "Use when running ABAB adaptive research loops."
+description: "Use when planning ABAB research. Test rival hypotheses."
 version: 0.1.0
 author: Kevin Rajan (kvnloo), Hermes Agent
 license: MIT
@@ -29,7 +29,11 @@ complexity.
 
 Do not duplicate `grounded-citations`, `academic-literature-reviews`,
 `high-parallel-evidence-tournaments`, or `simulation-autoresearch`. Load those
-when the current A-strategy needs them.
+when the current A-strategy needs them; all are optional.
+
+Measured model-serving speedups (timing, parity, ABBA gates) belong in
+`inference-opt`, not here. Research ABAB finds the hypothesis; it never
+parallelizes benchmark arms.
 
 ## When to Use
 
@@ -44,13 +48,14 @@ literature review that only needs `academic-literature-reviews`.
 
 ## Prerequisites
 
-- Hermes tools: `terminal`, `read_file`, `write_file`, `search_files`,
-  `delegate_task` when parallel B-lanes help
-- Skill dir: this folder. Engine:
-  `python3 scripts/abab_state.py` is imported by tests; persist JSON with the
-  same schema in `.hermes/abab/<slug>.json` under the active workspace
+- Hermes tools: `terminal`, `read_file`, `write_file`, `search_files`.
+  Optional: `delegate_task` when parallel B-lanes help
+- [scripts/abab_state.py](scripts/abab_state.py) is an importable helper, not
+  an execution CLI. Fallback without it: keep the evidence state as JSON with
+  the schema in [references/state.md](references/state.md), for example at
+  `.hermes/abab/<slug>.json` in the active workspace
 - Optional: `/learn` after a run that produced **measured** keep/revert
-  outcomes — never from strategy prose alone
+  outcomes, never from strategy prose alone
 
 ## How to Run
 
@@ -93,8 +98,8 @@ disconfirmed, unknown.
 2. **A.** Highest-information next investigation. Produce: target uncertainty,
    assumption, reframe, mechanism, neighbors, evidence needed, counterexample,
    falsifier, source classes, stop. Prefer tests that distinguish rivals.
-3. **B.** Execute. Parallel `delegate_task` lanes may fetch; they must not
-   mutate the world. One synthesis step applies exactly one mutation (including
+3. **B.** Execute. Optional parallel research lanes (`delegate_task`) may
+   fetch; they must not mutate the world. One synthesis step applies exactly one mutation (including
    `NO_UPDATE`). Source order: measurements > primary papers/code > official
    docs > engineering analysis > secondary summaries.
 4. **Graph.** Keep competing hypotheses until a discriminating test exists.
@@ -139,5 +144,7 @@ Deep-mode wave bands (hints, skip/return freely): 1–5 classify/reframe;
 pytest tests/test_abab_state.py tests/test_abab_skill.py -q
 ```
 
-Load `references/state.md` for the JSON schema, `references/algorithm.md` for
-A/B/C and anti-patterns, `references/learn-bridge.md` for `/learn`.
+Read [references/state.md](references/state.md) for the JSON schema,
+[references/algorithm.md](references/algorithm.md) for A/B/C and
+anti-patterns, and [references/learn-bridge.md](references/learn-bridge.md)
+for the optional `/learn` bridge.
