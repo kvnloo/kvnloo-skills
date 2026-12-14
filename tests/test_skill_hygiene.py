@@ -11,7 +11,7 @@ MAX_CHARS = 8000
 MAX_DESC = 60
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache", "node_modules"}
 SKILL_SKIP_DIRS = SKIP_DIRS | {".github", "tests"}
-PUBLIC_CATEGORIES = {"devops", "linux-system-admin", "productivity", "research", "software-development"}
+PUBLIC_CATEGORIES = {"creative", "devops", "linux-system-admin", "productivity", "research", "software-development"}
 
 STOP = {
     "use", "when", "verify", "test", "check", "run", "the", "a", "an", "and", "or",
