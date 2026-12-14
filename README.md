@@ -26,9 +26,10 @@ List what is available:
 npx --yes skills add kvnloo/kvnloo-skills --list
 ```
 
-Install a single skill:
+Install a single skill (Claude Code or Hermes):
 
 ```bash
+npx --yes skills add kvnloo/kvnloo-skills --skill inference-opt -a claude-code -g
 npx --yes skills add kvnloo/kvnloo-skills --skill inference-opt -a hermes-agent -g
 ```
 

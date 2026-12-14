@@ -101,7 +101,10 @@ def read_bytes(path: Path, what: str) -> bytes:
 
 
 def read_jsonl(path: Path, what: str) -> list[dict]:
-    text = read_bytes(path, what).decode("utf-8", "replace")
+    try:
+        text = read_bytes(path, what).decode("utf-8")
+    except UnicodeDecodeError as exc:
+        raise Invalid("BAD_UTF8", f"{what}: {exc}") from None
     lines = text.split("\n")
     if lines and lines[-1] == "":
         lines.pop()
@@ -164,7 +167,11 @@ def rel_inside(root: Path, rel: str) -> Path:
     need(is_str(rel), "BAD_PATH", rel)
     p = Path(rel)
     need(not p.is_absolute() and ".." not in p.parts, "PATH_ESCAPE", rel)
-    return root / p
+    root_res = root.resolve()
+    target = root / p
+    resolved = target.resolve()
+    need(resolved == root_res or root_res in resolved.parents, "PATH_ESCAPE", rel)
+    return target
 
 
 # ------------------------------------------------------------- statistics
@@ -407,7 +414,7 @@ def check_abba(run: Path, p: dict, pin: str) -> dict:
         need(r["ok"] is True, "FAILED_ARM", ident)
         for k in ("start_ns", "end_ns", "cold_ns", "warm_ns", "peak_bytes", "work_units", "warmups", "seed"):
             need(is_int(r[k]), "BAD_TYPE", k)
-        need(r["start_ns"] < r["end_ns"], "BAD_TIME_ORDER", ident)
+        need(r["start_ns"] >= 0 and r["start_ns"] < r["end_ns"], "BAD_TIME_ORDER", ident)
         need(r["cold_ns"] > 0 and r["warm_ns"] > 0, "MISSING_CONSUMER_TIMING", ident)
         need(r["cold_ns"] + r["warm_ns"] <= r["end_ns"] - r["start_ns"], "TIME_EXCEEDS_PROCESS", ident)
         need(r["peak_bytes"] > 0, "MISSING_PEAK", ident)
@@ -506,6 +513,7 @@ def check_tests(run: Path, p: dict, pin: str) -> dict:
         need(is_int(t[k]) and t[k] >= 0, "BAD_TYPE", k)
     need(isinstance(t["passed_cases"], list) and all(is_str(x) for x in t["passed_cases"]), "BAD_TYPE")
     need(t["passed"] == len(set(t["passed_cases"])) > 0, "VACUOUS_TESTS")
+    need(is_hex(t["log_sha256"]), "BAD_TYPE", "log_sha256")
     log = rel_inside(run, t["log_path"])
     need(log.is_file() and sha_file(log) == t["log_sha256"], "TEST_LOG_MISMATCH")
     reasons = []
@@ -553,7 +561,8 @@ def render_report(p, verdict, reasons, parity, abba, pin) -> str:
 
 
 def cmd_verify(run: Path, pin: str, p: dict, manifest: dict) -> dict:
-    stages, invalid = [], None
+    parity = abba = tests = None
+    invalid = None
     try:
         parity = check_parity(run, p, pin)
         abba = check_abba(run, p, pin)
@@ -568,19 +577,27 @@ def cmd_verify(run: Path, pin: str, p: dict, manifest: dict) -> dict:
         cells = abba["cells"]
         receipts = {**parity["receipts"], **abba["receipts"], "tests.json": tests["sha"],
                     "frozen.json": pin}
-        write_atomic(run / "report.md", render_report(p, verdict, reasons, parity, abba, pin).encode())
     result = {"stage": "verify", "pin": pin, "verdict": verdict, "reasons": reasons,
               "cells": cells, "receipts": receipts}
     data = (json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
-    write_atomic(run / f"result-{pin[:12]}.json", data)
     row = "\t".join([pin, p["experiment_id"], verdict, ",".join(reasons) or "-"])
     tsv = run / "decision.tsv"
     head = "pin\texperiment_id\tverdict\treasons"
-    lines = tsv.read_text().splitlines() if tsv.exists() else [head]
-    mine = [x for x in lines if x.startswith(pin + "\t")]
-    if mine and mine[0] != row:
-        result.update(verdict="INVALID", reasons=["DECISION_CONFLICT"])
-        return result
+    if tsv.exists():
+        lines = tsv.read_text(encoding="utf-8").splitlines()
+        if not lines or lines[0] != head:
+            raise Invalid("BAD_DECISION_TSV", "unexpected header")
+    else:
+        lines = [head]
+    res_path = run / f"result-{pin[:12]}.json"
+    mine = [x for x in lines[1:] if x.startswith(pin + "\t")]
+    if (mine and mine[0] != row) or (res_path.exists() and res_path.read_bytes() != data):
+        return {"stage": "verify", "pin": pin, "verdict": "INVALID",
+                "reasons": ["DECISION_CONFLICT"], "cells": [], "receipts": {}}
+    if not invalid:
+        write_atomic(run / "report.md", render_report(p, verdict, reasons, parity, abba, pin).encode())
+    if not res_path.exists():
+        write_atomic(res_path, data)
     if not mine:
         write_atomic(tsv, ("\n".join([*lines, row]) + "\n").encode())
     return result
