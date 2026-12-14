@@ -1,6 +1,6 @@
 # kvnloo-skills
 
-Hermes skills for inference benchmarking, adaptive research, and isolated Hyprland UI testing. Install one at a time.
+Hermes skills for inference benchmarking, adaptive research, isolated Hyprland UI testing, and engineering verification, search and performance work. Install one at a time.
 
 ## Skills
 
@@ -9,12 +9,22 @@ Hermes skills for inference benchmarking, adaptive research, and isolated Hyprla
 | Profile and validate a model-serving speedup with parity and ABBA gates | [inference-opt](software-development/inference-opt/SKILL.md) | linux, macos | Python 3.11+, the target project's runtime, hardware and real weights |
 | Plan adaptive research that tests rival hypotheses | [abab-meta-research](research/abab-meta-research/SKILL.md) | linux, macos, windows | Terminal; `/learn` and parallel workers are optional |
 | Test Hyprland UIs without stealing focus | [hyprland-ui-testing](linux-system-admin/hyprland-ui-testing/SKILL.md) | linux | Hyprland session, `hyprctl`; headed lane needs your own `GUI_E2E_DISPLAY_SCRIPT` |
+| Check a finished task against the real artifact, with a negative control | [principle-prove-it-works](software-development/principle-prove-it-works/SKILL.md) | linux, macos | Shell, `git`, a disposable fixture directory |
+| Replay others' claims at the exact revision in disposable worktrees | [overnight-independent-verification](software-development/overnight-independent-verification/SKILL.md) | linux, macos | Local clone, `git`; read-only |
+| Speed up a non-model hot path with differential tests, A/A null and consumer benchmarks | [code-performance-hill-climb](software-development/code-performance-hill-climb/SKILL.md) | linux, macos | A profiler, a test runner, a quiet machine |
+| Find files or disk use with bounded, read-only searches | [bounded-filesystem-search](devops/bounded-filesystem-search/SKILL.md) | linux, macos | POSIX `find`/`du`/`grep`, `timeout` |
+| Write replies that separate written, tested and live | [plain-talk](productivity/plain-talk/SKILL.md) | linux, macos | None |
 
 Example prompts:
 
 - "Use inference-opt to check whether this MLX decode patch is a real speedup."
 - "Use abab-meta-research to test two rival explanations for this regression."
 - "Use hyprland-ui-testing to verify this overlay's placement without touching my focus."
+- "Use principle-prove-it-works to confirm this fix with a negative control before I merge."
+- "Use overnight-independent-verification to replay these three claims at their exact commits."
+- "Use code-performance-hill-climb to find and prove a faster path for this parser loop."
+- "Use bounded-filesystem-search to find which repo holds this config file."
+- "Use plain-talk to rewrite this status update so it says what is tested and what is live."
 
 Load a skill by name, for example `skill_view(name='inference-opt')`.
 
