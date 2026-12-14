@@ -263,7 +263,6 @@ def apply_mutation(world: World, kind: Mutation, payload: dict[str, Any]) -> Wor
         for h in w.hypotheses:
             if h.id == payload["id"]:
                 h.eig = max(0.0, h.eig - 0.2)
-                h.confidence if False else None
     elif kind == "PRUNE":
         for h in w.hypotheses:
             if h.id == payload["id"]:
