@@ -8,6 +8,8 @@ Hermes skills for inference benchmarking, adaptive research, isolated Hyprland U
 |---|---|---|---|
 | Profile and validate a model-serving speedup with parity and ABBA gates | [inference-opt](software-development/inference-opt/SKILL.md) | linux, macos | Python 3.11+, the target project's runtime, hardware and real weights |
 | Plan adaptive research that tests rival hypotheses | [abab-meta-research](research/abab-meta-research/SKILL.md) | linux, macos, windows | Terminal; `/learn` and parallel workers are optional |
+| Preregister experiments and keep a hash-chained results ledger | [experiment-ledgers](research/experiment-ledgers/SKILL.md) | linux, macos | Python 3.11+ |
+| Inventory local Git state and verify nothing was lost (read-only) | [git-evidence-preservation](software-development/git-evidence-preservation/SKILL.md) | linux, macos | Python 3.11+, `git` |
 | Test Hyprland UIs without stealing focus | [hyprland-ui-testing](linux-system-admin/hyprland-ui-testing/SKILL.md) | linux | Hyprland session, `hyprctl`; headed lane needs your own `GUI_E2E_DISPLAY_SCRIPT` |
 | Check a finished task against the real artifact, with a negative control | [principle-prove-it-works](software-development/principle-prove-it-works/SKILL.md) | linux, macos | Shell, `git`, a disposable fixture directory |
 | Replay others' claims at the exact revision in disposable worktrees | [overnight-independent-verification](software-development/overnight-independent-verification/SKILL.md) | linux, macos | Local clone, `git`; read-only |
