@@ -68,6 +68,10 @@ Enforced by the checker: contiguous `seq`, an intact hash chain, one prereg per 
 - **A reshuffle is not fresh data.** Re-splitting a corpus already scored does not make a holdout.
 - **Counting aliases.** Count units after removing duplicates and near-copies before you compute power. Duplicates inflate `n`.
 - **Clustered data.** If rows share a source, resample whole clusters and write the minimum detectable effect first. If it is larger than the effect you care about, call the run a smoke test.
+- **One reducer, one signed fixture.** Never keep separate in-run and gate reducers. Pin a golden fixture with known signs so a sign inversion, CI-level drift or IID-versus-cluster mismatch fails before any scoring.
+- **Count independent sources before compute.** Count source clusters, not codec rungs, seeds or several clips of one title, and confirm power before launching training or paid evaluation.
+- **Adjust across the family.** When gating several candidate cells or endpoints, apply a Holm correction across the declared family size. Never promote on unadjusted p-values.
+- **A/A half-width versus target effect.** Record the empirical cluster sampling half-width during the A/A. If it is near or above the target margin, the panel is underpowered even when engine noise is zero.
 - **A CPU result cannot decide a GPU claim.** Put `device` in every result.
 - **A zero exit code is not a pass.** Scoring that finished is not scoring that met the gate. Record the gate outcome as the verdict.
 - **Teacher labels are not gold.** A model-made label measures agreement with that model. Use an objective oracle when one exists.
