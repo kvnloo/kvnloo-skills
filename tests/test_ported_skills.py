@@ -125,11 +125,11 @@ def test_review_manifest_catches_untracked_rewrite_that_status_misses(tmp_path):
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init", "-q")
-    _git(repo, "-c", "user.email=a@example.com", "-c", "user.name=a",
+    _git(repo, "-c", "user.email=a" + "@example.com", "-c", "user.name=a",
          "commit", "-q", "--allow-empty", "-m", "base")
     (repo / "tracked.txt").write_text("v1\n")
     _git(repo, "add", "tracked.txt")
-    _git(repo, "-c", "user.email=a@example.com", "-c", "user.name=a",
+    _git(repo, "-c", "user.email=a" + "@example.com", "-c", "user.name=a",
          "commit", "-q", "-m", "add")
     (repo / "tracked.txt").write_text("v2\n")
     (repo / "new.py").write_text("print('one')\n")

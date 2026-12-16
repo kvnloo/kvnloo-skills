@@ -64,23 +64,11 @@ Planner (ordering, WIP caps, no product code); scouts (read-only); workers (one 
 
 ## Previews and Servers
 
-- Never point a reviewer at a worktree agents are still editing. Hot reload will change the page under them. Serve from a frozen revision and show its SHA and dirty fingerprint.
-- Exercise the exact action you want reviewed before sharing the link.
-- A fixed port can already be held by a healthy server from the wrong worktree. Before trusting it, resolve the listener PID, command and working directory, and compare the served entry-asset hash with the candidate build. Stop a listener only after identifying its owner.
-- If a functional run passes from a dirty tree but the clean-revision gate fails, report functional evidence and keep the gate red.
+Rules for preview deploys and local servers during a release: see [references/previews-and-servers.md](references/previews-and-servers.md).
 
 ## Closure-Loop Breaker
 
-After the first incomplete "finish and verify everything" pass, stop re-sending the same prompt:
-
-1. Turn every remaining item into a gate row: exact command, expected evidence, owner, and whether code may change.
-2. Separate repair (owns one red gate) from verification (no feature changes).
-3. Run cheap deterministic gates first.
-4. After two incomplete passes on one lane, the integrator runs the remaining gates directly, splits them, or reports the concrete blocker.
-5. Count unresolved gates and unverified changed files, not finished workers.
-6. If an approval policy blocks a verifier, do not change product code to satisfy it. Report the boundary.
-
-Within a single run: get the canonical toolchain working before broad edits, finish vertical slices (test, code, integration, focused test, typecheck), reserve the last quarter of the budget for proof, and freeze expansion at the first budget warning.
+What to do when lanes keep returning NOT READY: see [references/closure-loop-breaker.md](references/closure-loop-breaker.md).
 
 ## Progress Ladder
 
