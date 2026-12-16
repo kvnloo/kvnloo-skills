@@ -68,6 +68,9 @@ pin baseline + profile -> one reversible prototype with fallback
 - A stage pass or an old output file treated as final approval. It is neither.
 - Reusing a process or cache between slots, or dropping noisy slots after the fact.
 - Pooled headlines or secondary-cell wins. One primary endpoint decides.
+- Isolated steps/s as the headline. Time the complete decision loop (decode and preprocess amortization, compile, eval, artifact writes) on the exact same objective, in decisions per hour. Never drop an expensive loss term or stage to claim a speedup.
+- Spending GPU time before a CPU preflight. Run a fast CPU falsifier for deployment-interpreter parity, signed reducer fixtures, curriculum-versus-eval support and anti-collapse guards. Prove each guard with a negative canary, including an untrained or random baseline, which can falsely pass a zero-collapse check.
+- Flattening a large perceptual or teacher graph on a unified-memory device can silently thrash swap. Batch offline eval or training crops, never live interactive frames: batched throughput does not show a batch-1 tail-latency win.
 - A local hash cannot prove timing, data provenance or independent review. Custody of the pin and raw logs must be independent.
 
 ## Verification
