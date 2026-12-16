@@ -18,6 +18,14 @@ Hermes skills for inference benchmarking, adaptive research, isolated Hyprland U
 | Speed up a non-model hot path with differential tests, A/A null and consumer benchmarks | [code-performance-hill-climb](software-development/code-performance-hill-climb/SKILL.md) | linux, macos | A profiler, a test runner, a quiet machine |
 | Find files or disk use with bounded, read-only searches | [bounded-filesystem-search](devops/bounded-filesystem-search/SKILL.md) | linux, macos | POSIX `find`/`du`/`grep`, `timeout` |
 | Write replies that separate written, tested and live | [plain-talk](productivity/plain-talk/SKILL.md) | linux, macos | None |
+| Audit repo architecture, feature lineage and extraction seams from committed evidence (read-only) | [repository-architecture-audits](software-development/repository-architecture-audits/SKILL.md) | linux, macos, windows | Local clone, `git`; read-only |
+| Sandbox agent-driven optimization loops so proposals cannot game the evaluator | [secure-autonomous-experimentation](software-development/secure-autonomous-experimentation/SKILL.md) | linux, macos | `git`; Bubblewrap or a container for proposal runs |
+| Issue an immutable review verdict bound to a file-hash manifest | [fail-closed-code-review](software-development/fail-closed-code-review/SKILL.md) | linux, macos, windows | `git`; the repo's check-only linters and tests |
+| Find, attribute and resume prior coding sessions from live repo state | [coding-session-continuity](software-development/coding-session-continuity/SKILL.md) | linux, macos, windows | `git`; your harness's local session history |
+| Judge a visual build against prior captures and a target bar, with labels-hidden juries | [comparative-visual-build-audits](software-development/comparative-visual-build-audits/SKILL.md) | linux, macos, windows | Captures of the prior, candidate and target builds |
+| Converge many agents' work into one verified release candidate with a ship call | [multi-agent-release-readiness](software-development/multi-agent-release-readiness/SKILL.md) | linux, macos, windows | `git`; the repo's test and release gates |
+
+The six `software-development` skills are generalized from the author's private skill notes. They link to [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT) and [superpowers](https://github.com/obra/superpowers) (MIT) for overlapping basics instead of copying them.
 
 Example prompts:
 
