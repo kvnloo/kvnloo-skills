@@ -6,6 +6,7 @@ Hermes skills for inference benchmarking, adaptive research, isolated Hyprland U
 
 | Task | Skill | Platforms | Prerequisites |
 |---|---|---|---|
+| Check whether Fable actually reviewed a decision in Claude Code | [claude-fable-advisor](software-development/claude-fable-advisor/SKILL.md) | linux, macos, windows | Explicit invocation; [deprecated advisor feature](https://code.claude.com/docs/en/advisor) for new runs, optional local jq for audits |
 | Profile and validate a model-serving speedup with parity and ABBA gates | [inference-opt](software-development/inference-opt/SKILL.md) | linux, macos | Python 3.11+, the target project's runtime, hardware and real weights |
 | Plan adaptive research that tests rival hypotheses | [abab-meta-research](research/abab-meta-research/SKILL.md) | linux, macos, windows | Terminal; `/learn` and parallel workers are optional |
 | Preregister experiments and keep a hash-chained results ledger | [experiment-ledgers](research/experiment-ledgers/SKILL.md) | linux, macos | Python 3.11+ |
