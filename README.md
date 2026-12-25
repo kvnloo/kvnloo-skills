@@ -1,6 +1,25 @@
 # kvnloo-skills
 
-Hermes skills for inference benchmarking, adaptive research, isolated Hyprland UI testing, and engineering verification, search and performance work. Install one at a time.
+Pick the problem you have. Use one skill in the current conversation, or install it if the problem keeps coming back. There is no required bundle.
+
+## Start with one task
+
+| What you want to ask | Skill | What you get |
+|---|---|---|
+| “Do we already have an export tool under another name?” | [find-existing](productivity/find-existing/SKILL.md) | A working path to reuse, a place to extend, or a specific gap. Start with a scoped checkout. |
+| “Why did this come back after two fixes?” | [recurring-failure](devops/recurring-failure/SKILL.md) | A test separating the original failure from whatever multiplies it. Bring two incidents and a healthy comparison. |
+| “Have two models challenge this migration plan.” | [model-council](research/model-council/SKILL.md) | Independent answers, one exchange, then the test that settles the disagreement. Requires approved reviewers. |
+| “Did Fable actually review this change?” | [claude-fable-advisor](software-development/claude-fable-advisor/SKILL.md) | Separate a requested Claude Code consultation from a completed review. [Deprecated feature](https://code.claude.com/docs/en/advisor); audit existing runs without making new calls. |
+
+**Try it without installing.** Open the linked file and copy its instructions, or print a single prompt with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```bash
+npx --yes skills@1.12.2 use kvnloo/kvnloo-skills@find-existing
+```
+
+Read the prompt before using it. The CLI may download and cache files, but this adds no skill to future chats.
+
+**Two copy-and-paste workflows** (not indexed as skills): [Dream Loop: one visual round](workflows/dream-loop.md) and [Poteto Mode: break a run of failed fixes](workflows/poteto-mode.md). Each links to the original project. Neither installs it.
 
 ## Skills
 
@@ -25,7 +44,7 @@ Hermes skills for inference benchmarking, adaptive research, isolated Hyprland U
 | Judge a visual build against prior captures and a target bar, with labels-hidden juries | [comparative-visual-build-audits](software-development/comparative-visual-build-audits/SKILL.md) | linux, macos, windows | Captures of the prior, candidate and target builds |
 | Converge many agents' work into one verified release candidate with a ship call | [multi-agent-release-readiness](software-development/multi-agent-release-readiness/SKILL.md) | linux, macos, windows | `git`; the repo's test and release gates |
 
-The six `software-development` skills are generalized from the author's private skill notes. They link to [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT) and [superpowers](https://github.com/obra/superpowers) (MIT) for overlapping basics instead of copying them.
+For shared engineering practices, see [pstack](https://github.com/cursor/plugins/tree/main/pstack) (Lauren Tan, MIT) and [superpowers](https://github.com/obra/superpowers) (MIT). Neither is bundled here.
 
 Example prompts:
 
@@ -42,20 +61,26 @@ Load a skill by name, for example `skill_view(name='inference-opt')`.
 
 ## Install
 
-List what is available:
+For repeat use, install a single skill. Choose **one** command. The first two limit discovery to a project; the third installs for your default Hermes user. Replace `find-existing` with the name you need.
 
 ```bash
-npx --yes skills add kvnloo/kvnloo-skills --list
+# Claude Code, current project
+npx --yes skills@1.12.2 add kvnloo/kvnloo-skills --skill find-existing -a claude-code -p --copy
+
+# Hermes, current Git project (review the project trust note below)
+npx --yes skills@1.12.2 add kvnloo/kvnloo-skills --skill find-existing -a hermes-agent -p --copy
+
+# Hermes, user level
+npx --yes skills@1.12.2 add kvnloo/kvnloo-skills --skill find-existing -a hermes-agent -g --copy
 ```
 
-Install a single skill (Claude Code or Hermes):
+Hermes only loads [project skills](https://hermesagent.com/docs/user-guide/features/skills#project-local-skills) from trusted repos. Review **all** project skills before running `hermes skills trust` in a repo, not just the one you added. Project skills can override user skills of the same name. To browse instead, use `npx --yes skills@1.12.2 add kvnloo/kvnloo-skills --list`.
 
-```bash
-npx --yes skills add kvnloo/kvnloo-skills --skill inference-opt -a claude-code -g
-npx --yes skills add kvnloo/kvnloo-skills --skill inference-opt -a hermes-agent -g
-```
+### What enters context?
 
-Maintainers can instead keep one pinned, persistent checkout and link each skill directory from it. Do not use both methods for the same skill, and do not point links at a temporary copy.
+- In Hermes, a visible installed skill adds a name and short description to the index. The body loads on selection, not on every turn. A reference is a separate read. Don't preload a bundle or point discovery at this entire checkout.
+- The four starter skills above are Markdown only. Each entry file is capped at 1,600 bytes. Only the Fable audit has an optional reference (a local jq check). No background jobs, hooks, model calls on install or automatic cross-loading.
+- Claude Code's council and advisor entries use `disable-model-invocation: true`: invoke them explicitly. Other clients can route differently. A skill is guidance, not a permissions boundary. Use the one-off path for no persistent index entry.
 
 ## Tests
 
