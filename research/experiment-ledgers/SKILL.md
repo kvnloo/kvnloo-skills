@@ -68,6 +68,10 @@ Enforced by the checker: contiguous `seq`, an intact hash chain, one prereg per 
 - **A reshuffle is not fresh data.** Re-splitting a corpus already scored does not make a holdout.
 - **Counting aliases.** Count units after removing duplicates and near-copies before you compute power. Duplicates inflate `n`.
 - **Clustered data.** If rows share a source, resample whole clusters and write the minimum detectable effect first. If it is larger than the effect you care about, call the run a smoke test.
+- **Detach paid runs from the agent session.** A long-lived operator started from a worker's terminal dies when that session is torn down, and its children die with it. Start it with `start_new_session=True` from a parent that exits at once, so it is reparented to pid 1. Have the operator assert `os.getsid(0)==os.getpid() and os.getppid()==1` before it spends anything.
+- **Cross-item gates must hash only item-free fields.** If a gate compares outputs across seeds or files, strip every field that names the input (path, model, file name) before hashing. Feed the gate function one synthetic pair that differs only in path, as a self-test. Otherwise the gate "varies" by construction and the frozen verdict is wrong.
+- **Key orientation or order evidence by its source.** A pair seen as (a,b) in one call and (b,a) in another call of the same run is not a flip across runs. Key it by (call, pair) before claiming that a flip is proven.
+- **Filter items by exact pattern, not prefix.** A real input can share a fixture prefix. For example, a model literally named `fx` gets dropped by `startswith("fx")`. Assert the expected item count in the analysis.
 - **A CPU result cannot decide a GPU claim.** Put `device` in every result.
 - **A zero exit code is not a pass.** Scoring that finished is not scoring that met the gate. Record the gate outcome as the verdict.
 - **Teacher labels are not gold.** A model-made label measures agreement with that model. Use an objective oracle when one exists.

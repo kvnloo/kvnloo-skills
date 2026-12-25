@@ -39,6 +39,7 @@ Check the real output of a finished task, not a proxy for it. A claim is done on
 | Setting applied | Read the value the running system reports | The config you requested |
 | Fix works | Failing input fails before, passes after | Only the passing run |
 | Probe is sound | Negative control fails as expected | A probe that has never failed |
+| User-facing message/format fixed | The exact text the user received, read after the deploy | Merged code, passing tests, one preview |
 
 ## Procedure
 1. State the claim as one sentence naming the artifact it is about.
@@ -55,6 +56,8 @@ Check the real output of a finished task, not a proxy for it. A claim is done on
 - A compile or type check alone proves nothing about behavior.
 - A control that passes means the probe cannot tell the two cases apart; fix the probe before trusting it.
 - Reading derived state (a cache, a counter, a dashboard) can hide that the source changed.
+- For output the user sees on another surface (Telegram, push, email), read what was actually delivered before you say "fixed". If the transport can't be read back, run the same renderer on the saved inputs, or log the send API's response body. Formatting bugs only show in the final text, never in the code.
+- If you cannot see the artifact, say so the first time you report, as "unverified: I can't see X". Calling it done and then explaining afterwards that you were blind costs the owner hours and their trust.
 
 ## Verification
 - Each claim has a command, an exit code and a receipt path.
